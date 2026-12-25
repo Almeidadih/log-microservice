@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="003-create-regiao-ranking" author="diego">
+        <!-- Tabela de agregado: uma linha por transportadora+regiao. E'
+             atualizada com UPDATE atomico (soma += nota, contagem += 1),
+             nunca recalculada varrendo a tabela avaliacao inteira. -->
+        <createTable tableName="regiao_ranking">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="transportadora_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="cidade" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="uf" type="varchar(2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="soma_qualidade" type="bigint" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="soma_agilidade" type="bigint" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="contagem" type="bigint" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addUniqueConstraint tableName="regiao_ranking"
+                             columnNames="transportadora_id, cidade, uf"
+                             constraintName="uk_regiao_ranking_transportadora_regiao"/>
+    </changeSet>
+
+</databaseChangeLog>

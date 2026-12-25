@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="006-add-avaliacao-unique-coleta" author="diego">
+        <!-- Garante, no nivel do banco, que uma coleta so pode ter UMA
+             avaliacao. Sem isso, um clique duplo no POST /avaliacoes, ou
+             uma redelivery da fila do RabbitMQ (EntregaProcessamentoListener),
+             faria a mesma coleta contar duas vezes no ranking. E' a defesa
+             mais forte que existe: mesmo que a aplicacao "esqueca" de
+             checar, o Postgres recusa o INSERT duplicado. -->
+        <addUniqueConstraint tableName="avaliacao"
+                             columnNames="coleta_id"
+                             constraintName="uk_avaliacao_coleta_id"/>
+    </changeSet>
+
+</databaseChangeLog>

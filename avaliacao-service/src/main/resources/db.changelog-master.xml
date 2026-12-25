@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <include file="db/changelog/changes/001-create-coleta-projetada.xml" relativeToChangelogFile="false"/>
+    <include file="db/changelog/changes/002-create-avaliacao.xml" relativeToChangelogFile="false"/>
+    <include file="db/changelog/changes/003-create-regiao-ranking.xml" relativeToChangelogFile="false"/>
+    <include file="db/changelog/changes/004-add-coleta-projetada-coletada-em.xml" relativeToChangelogFile="false"/>
+    <include file="db/changelog/changes/005-add-avaliacao-origem.xml" relativeToChangelogFile="false"/>
+    <include file="db/changelog/changes/006-add-avaliacao-unique-coleta.xml" relativeToChangelogFile="false"/>
+    <include file="db/changelog/changes/007-add-avaliacao-cancelada-em.xml" relativeToChangelogFile="false"/>
+
+</databaseChangeLog>

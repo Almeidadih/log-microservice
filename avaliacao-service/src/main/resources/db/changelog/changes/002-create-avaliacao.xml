@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="002-create-avaliacao" author="diego">
+        <createTable tableName="avaliacao">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="coleta_id" type="uuid">
+                <constraints nullable="false" foreignKeyName="fk_avaliacao_coleta" references="coleta_projetada(id)"/>
+            </column>
+            <column name="transportadora_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="cidade" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="uf" type="varchar(2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="nota_qualidade" type="smallint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="nota_agilidade" type="smallint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="criada_em" type="timestamptz">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addCheckConstraint tableName="avaliacao"
+                            constraintName="chk_avaliacao_nota_qualidade"
+                            checkCondition="nota_qualidade BETWEEN 1 AND 5"/>
+        <addCheckConstraint tableName="avaliacao"
+                            constraintName="chk_avaliacao_nota_agilidade"
+                            checkCondition="nota_agilidade BETWEEN 1 AND 5"/>
+
+        <createIndex indexName="idx_avaliacao_coleta" tableName="avaliacao">
+            <column name="coleta_id"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="005-add-avaliacao-origem" author="diego">
+        <!-- MANUAL: lancada via POST /avaliacoes (ex: pesquisa de satisfacao
+             com o cliente). AUTOMATICA: gerada pelo EntregaProcessamentoListener
+             a partir do evento ENTREGA_CONCLUIDA, com nota de agilidade
+             calculada pelo tempo entre coleta e entrega. -->
+        <addColumn tableName="avaliacao">
+            <column name="origem" type="varchar(20)" defaultValue="MANUAL">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+</databaseChangeLog>

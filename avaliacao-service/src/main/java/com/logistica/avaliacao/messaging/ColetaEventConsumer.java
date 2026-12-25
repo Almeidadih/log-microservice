@@ -2,6 +2,7 @@ package com.logistica.avaliacao.messaging;
 
 import com.logistica.avaliacao.domain.ColetaId;
 import com.logistica.avaliacao.service.ColetaProjecaoService;
+import jakarta.annotation.PostConstruct;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
@@ -32,6 +33,18 @@ public class ColetaEventConsumer {
         this.kafkaReceiver = kafkaReceiver;
         this.projecaoService = projecaoService;
         this.objectMapper = objectMapper;
+    }
+
+    @PostConstruct
+    public void  iniciarConsumo(){
+        kafkaReceiver.receive()
+                .concatMap(record -> processar(record.value())
+                        .doOnSuccess(v -> record.receiverOffset().acknowledge())
+                        .onErrorResume(erro -> {
+                            log.error("Falha ao processar evento de coleta , offset não avançado " , erro);
+                            return Mono.empty();
+                        }))
+                .subscribe();
     }
 
     private Mono<Void> processar(String payloadJson) {

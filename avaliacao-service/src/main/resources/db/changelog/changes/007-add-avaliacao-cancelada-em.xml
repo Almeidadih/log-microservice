@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="007-add-avaliacao-cancelada-em" author="diego">
+        <!-- Marca (soft delete / auditoria) quando uma avaliacao foi
+             compensada por causa de um cancelamento de nota fiscal, em vez
+             de apagar a linha. E' TAMBEM a guarda de idempotencia da
+             compensacao: so' compensamos o ranking se cancelada_em ainda
+             for NULL (ver AvaliacaoCompensacaoService), evitando subtrair
+             a mesma nota duas vezes se o evento de cancelamento for
+             reentregue. -->
+        <addColumn tableName="avaliacao">
+            <column name="cancelada_em" type="timestamptz"/>
+        </addColumn>
+    </changeSet>
+
+</databaseChangeLog>
